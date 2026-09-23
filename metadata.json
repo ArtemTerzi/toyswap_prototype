@@ -1,0 +1,7 @@
+{
+  "name": "ToySwap — P2P Обмін Дитячими Іграшками",
+  "description": "Мобільний P2P бартер-застосунок для батьків: автоматичний 1-до-1 взаємний обмін іграшками у вашому місті без грошей (0 грн).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
