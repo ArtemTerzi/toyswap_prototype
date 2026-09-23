@@ -32,9 +32,8 @@ export const ChatPage: React.FC = () => {
 
   const toy1 = toys.find(t => t.user_id === chat.user_1_id) || toys[0];
   const toy2 = toys.find(t => t.user_id === chat.user_2_id) || toys[1];
-  Toy = isUser1 ? toy2 : toy1;
   const myToy = isUser1 ? toy1 : toy2;
-  const partner;
+  const partnerToy = isUser1 ? toy2 : toy1;
 
   // Review state
   const existingReview = reviews.find(
