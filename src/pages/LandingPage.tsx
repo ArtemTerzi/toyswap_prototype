@@ -14,17 +14,23 @@ import {
 } from 'lucide-react';
 import { CATEGORY_LABELS, CONDITION_LABELS } from '../data/mockData';
 import { ToyCategory } from '../types';
+import addToyImage from '../assets/images/addToy.jpg';
+import getMatchImage from '../assets/images/getMatch.jpg';
+import whatYouWantImage from '../assets/images/WhatYouWant.jpg';
 
 export const LandingPage: React.FC = () => {
   const { toys, allUsers, setActiveScreen } = useApp();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const filteredToys = toys.filter((t) => {
-    const matchesCat = selectedCategory === 'all' || t.category === selectedCategory;
+  const filteredToys = toys.filter(t => {
+    const matchesCat =
+      selectedCategory === 'all' || t.category === selectedCategory;
     const matchesSearch =
       t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      CATEGORY_LABELS[t.category].toLowerCase().includes(searchQuery.toLowerCase());
+      CATEGORY_LABELS[t.category]
+        .toLowerCase()
+        .includes(searchQuery.toLowerCase());
     return matchesCat && matchesSearch;
   });
 
@@ -49,8 +55,8 @@ export const LandingPage: React.FC = () => {
 
             {/* Subtitle */}
             <p className="text-base sm:text-lg text-slate-700 font-medium leading-relaxed max-w-xl">
-              Додайте іграшку, якою дитина вже не грається. ToySwap автоматично знайде
-              сім'ю для чесного взаємного обміну.
+              Додайте іграшку, якою дитина вже не грається. ToySwap автоматично
+              знайде сім'ю для чесного взаємного обміну.
             </p>
 
             {/* Buttons matching Figma */}
@@ -129,7 +135,11 @@ export const LandingPage: React.FC = () => {
 
             {/* Inner mascot container */}
             <div className="w-full aspect-[4/3] rounded-2xl bg-white border-2 border-black flex items-center justify-center p-3 shadow-[2px_2px_0px_#000] overflow-hidden">
-              <Mascot variant="box" className="w-20 h-24" />
+              <img
+                src={addToyImage}
+                alt="Додати іграшку"
+                className="w-full h-full object-cover rounded-xl"
+              />
             </div>
           </div>
 
@@ -149,7 +159,12 @@ export const LandingPage: React.FC = () => {
 
             {/* Inner Puzzle Graphic */}
             <div className="w-full aspect-[4/3] rounded-2xl bg-white border-2 border-black flex items-center justify-center p-3 shadow-[2px_2px_0px_#000] overflow-hidden">
-              <div className="relative flex items-center justify-center">
+              <img
+                src={whatYouWantImage}
+                alt="Скажіть, чого хочете"
+                className="w-full h-full object-cover rounded-xl"
+              />
+              <div className="hidden relative flex items-center justify-center">
                 {/* Puzzle SVG illustration */}
                 <div className="flex gap-1">
                   <div className="w-12 h-12 rounded-lg bg-[#E33A7D] border-2 border-black flex items-center justify-center shadow-[2px_2px_0px_#000]">
@@ -179,7 +194,12 @@ export const LandingPage: React.FC = () => {
 
             {/* Inner Lego/Blocks Graphic */}
             <div className="w-full aspect-[4/3] rounded-2xl bg-white border-2 border-black flex items-center justify-center p-3 shadow-[2px_2px_0px_#000] overflow-hidden">
-              <div className="flex items-center gap-1.5">
+              <img
+                src={getMatchImage}
+                alt="Отримайте Match"
+                className="w-full h-full object-cover rounded-xl"
+              />
+              <div className="hidden flex items-center gap-1.5">
                 <div className="w-10 h-10 rounded-lg bg-[#38BDF8] border-2 border-black shadow-[2px_2px_0px_#000] flex items-center justify-center">
                   <div className="w-2.5 h-2.5 bg-white/60 rounded-full" />
                 </div>
@@ -223,7 +243,7 @@ export const LandingPage: React.FC = () => {
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={e => setSearchQuery(e.target.value)}
               placeholder="Пошук конструкторів, сортерів, настільних ігор..."
               className="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-black bg-white text-xs font-bold text-black focus:outline-none shadow-[2px_2px_0px_#000]"
             />
@@ -259,8 +279,9 @@ export const LandingPage: React.FC = () => {
 
         {/* Toys Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredToys.map((toy) => {
-            const owner = allUsers.find((u) => u.id === toy.user_id) || allUsers[0];
+          {filteredToys.map(toy => {
+            const owner =
+              allUsers.find(u => u.id === toy.user_id) || allUsers[0];
             const cond = CONDITION_LABELS[toy.condition];
 
             return (
@@ -292,7 +313,8 @@ export const LandingPage: React.FC = () => {
                     {toy.title}
                   </h3>
                   <p className="text-[11px] text-slate-600 line-clamp-2 leading-relaxed">
-                    {toy.defects_description || 'Іграшка чиста, повний комплект деталей.'}
+                    {toy.defects_description ||
+                      'Іграшка чиста, повний комплект деталей.'}
                   </p>
                 </div>
 
@@ -302,7 +324,9 @@ export const LandingPage: React.FC = () => {
                       {owner.full_name.charAt(0)}
                     </div>
                     <div className="text-[11px]">
-                      <div className="font-bold text-black">{owner.full_name.split(' ')[0]}</div>
+                      <div className="font-bold text-black">
+                        {owner.full_name.split(' ')[0]}
+                      </div>
                       <div className="text-slate-500 text-[10px] flex items-center gap-0.5">
                         <MapPin className="w-2.5 h-2.5" />
                         {owner.district}

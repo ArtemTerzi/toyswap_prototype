@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { Star, X, Check, Heart, Sparkles } from 'lucide-react';
 import { Mascot } from './Mascot';
+import addToyImage from '../assets/images/addToy.jpg';
 
 export const ReviewModal: React.FC = () => {
   const {
@@ -14,10 +15,10 @@ export const ReviewModal: React.FC = () => {
     currentUser,
   } = useApp();
 
-  const chat = chats.find((c) => c.id === activeChatId) || chats[0];
+  const chat = chats.find(c => c.id === activeChatId) || chats[0];
   const isUser1 = chat.user_1_id === currentUser.id;
   const partnerId = isUser1 ? chat.user_2_id : chat.user_1_id;
-  const partner = allUsers.find((u) => u.id === partnerId) || allUsers[1];
+  const partner = allUsers.find(u => u.id === partnerId) || allUsers[1];
 
   const [rating, setRating] = useState<number>(5);
   const [comment, setComment] = useState<string>(
@@ -40,7 +41,7 @@ export const ReviewModal: React.FC = () => {
 
   const toggleTag = (t: string) => {
     if (selectedTags.includes(t)) {
-      setSelectedTags(selectedTags.filter((tag) => tag !== t));
+      setSelectedTags(selectedTags.filter(tag => tag !== t));
     } else {
       setSelectedTags([...selectedTags, t]);
     }
@@ -89,11 +90,16 @@ export const ReviewModal: React.FC = () => {
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Star Rating (Figma Pink Stars) */}
           <div className="p-4 bg-[#F6C12C] rounded-2xl border-2 border-black shadow-[3px_3px_0px_#000] text-center space-y-2">
+            <img
+              src={addToyImage}
+              alt="Обмін іграшками"
+              className="mx-auto h-24 w-full rounded-xl border-2 border-black object-cover"
+            />
             <span className="text-xs font-black text-black uppercase tracking-wider block">
               Оберіть кількість зірочок
             </span>
             <div className="flex items-center justify-center gap-2">
-              {[1, 2, 3, 4, 5].map((val) => (
+              {[1, 2, 3, 4, 5].map(val => (
                 <button
                   key={val}
                   type="button"
@@ -125,7 +131,7 @@ export const ReviewModal: React.FC = () => {
               Швидкі відгуки про партнера:
             </label>
             <div className="flex flex-wrap gap-2">
-              {TAGS.map((t) => {
+              {TAGS.map(t => {
                 const isSelected = selectedTags.includes(t);
                 return (
                   <button
@@ -152,7 +158,7 @@ export const ReviewModal: React.FC = () => {
             </label>
             <textarea
               value={comment}
-              onChange={(e) => setComment(e.target.value)}
+              onChange={e => setComment(e.target.value)}
               rows={3}
               placeholder="Напишіть кілька слів про стан іграшки та зустріч..."
               className="w-full px-4 py-2.5 rounded-xl border-2 border-black text-xs font-bold text-black focus:outline-none bg-white shadow-[2px_2px_0px_#000]"

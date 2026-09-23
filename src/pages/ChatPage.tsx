@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { Mascot } from '../components/Mascot';
+import addToyImage from '../assets/images/addToy.jpg';
 import {
   Send,
   Star,
@@ -25,30 +25,36 @@ export const ChatPage: React.FC = () => {
     reviews,
   } = useApp();
 
-  const chat = chats.find((c) => c.id === activeChatId) || chats[0];
+  const chat = chats.find(c => c.id === activeChatId) || chats[0];
   const isUser1 = chat.user_1_id === currentUser.id;
   const partnerId = isUser1 ? chat.user_2_id : chat.user_1_id;
-  const partner = allUsers.find((u) => u.id === partnerId) || allUsers[1];
+  const partner = allUsers.find(u => u.id === partnerId) || allUsers[1];
 
-  const toy1 = toys.find((t) => t.user_id === chat.user_1_id) || toys[0];
-  const toy2 = toys.find((t) => t.user_id === chat.user_2_id) || toys[1];
+  const toy1 = toys.find(t => t.user_id === chat.user_1_id) || toys[0];
+  const toy2 = toys.find(t => t.user_id === chat.user_2_id) || toys[1];
+  Toy = isUser1 ? toy2 : toy1;
   const myToy = isUser1 ? toy1 : toy2;
-  const partnerToy = isUser1 ? toy2 : toy1;
+  const partner;
 
   // Review state
   const existingReview = reviews.find(
-    (r) => r.match_id === chat.match_id && r.reviewer_id === currentUser.id
+    r => r.match_id === chat.match_id && r.reviewer_id === currentUser.id
   );
-  const [rating, setRating] = useState<number>(existingReview ? existingReview.rating : 5);
+  const [rating, setRating] = useState<number>(
+    existingReview ? existingReview.rating : 5
+  );
   const [reviewComment, setReviewComment] = useState<string>(
-    existingReview ? existingReview.comment : 'Все чудово! Іграшка в ідеальному стані, комплект повний, домовилися дуже швидко.'
+    existingReview
+      ? existingReview.comment
+      : 'Все чудово! Іграшка в ідеальному стані, комплект повний, домовилися дуже швидко.'
   );
-  const [isReviewSubmitted, setIsReviewSubmitted] = useState<boolean>(!!existingReview);
+  const [isReviewSubmitted, setIsReviewSubmitted] =
+    useState<boolean>(!!existingReview);
 
   // Send message state
   const [inputMsg, setInputMsg] = useState('');
 
-  const chatMessages = messages.filter((m) => m.chat_id === chat.id);
+  const chatMessages = messages.filter(m => m.chat_id === chat.id);
 
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
@@ -106,7 +112,9 @@ export const ChatPage: React.FC = () => {
                     </div>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold text-slate-500">сьогодні</span>
+                <span className="text-[10px] font-bold text-slate-500">
+                  сьогодні
+                </span>
               </div>
 
               {/* Other inactive mock chats matching Figma list */}
@@ -116,13 +124,17 @@ export const ChatPage: React.FC = () => {
                     І
                   </div>
                   <div>
-                    <div className="text-xs font-black text-black">Ірина К.</div>
+                    <div className="text-xs font-black text-black">
+                      Ірина К.
+                    </div>
                     <div className="text-[11px] font-medium text-slate-500 truncate max-w-[140px]">
                       Можемо завтра після 18:00
                     </div>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold text-slate-400">вчора</span>
+                <span className="text-[10px] font-bold text-slate-400">
+                  вчора
+                </span>
               </div>
 
               <div className="p-3 rounded-2xl border-2 border-black bg-white hover:bg-slate-50 transition-colors flex items-center justify-between cursor-pointer">
@@ -131,7 +143,9 @@ export const ChatPage: React.FC = () => {
                     С
                   </div>
                   <div>
-                    <div className="text-xs font-black text-black">Сергій М.</div>
+                    <div className="text-xs font-black text-black">
+                      Сергій М.
+                    </div>
                     <div className="text-[11px] font-medium text-slate-500 truncate max-w-[140px]">
                       Дякую за фото!
                     </div>
@@ -148,7 +162,8 @@ export const ChatPage: React.FC = () => {
               ПІДКАЗКА БЕЗПЕКИ
             </span>
             <p className="text-xs font-bold text-slate-800 leading-relaxed">
-              Зустрічайтеся у людному місці та перевіряйте комплектність іграшки.
+              Зустрічайтеся у людному місці та перевіряйте комплектність
+              іграшки.
             </p>
           </div>
         </div>
@@ -166,9 +181,15 @@ export const ChatPage: React.FC = () => {
                   {partner.full_name}
                 </h2>
                 <p className="text-xs font-bold text-slate-600 flex items-center gap-1.5">
-                  <span>{myToy.title.split(' ')[0]} {myToy.title.split(' ')[1] || ''}</span>
+                  <span>
+                    {myToy.title.split(' ')[0]}{' '}
+                    {myToy.title.split(' ')[1] || ''}
+                  </span>
                   <span>↔</span>
-                  <span>{partnerToy.title.split(' ')[0]} {partnerToy.title.split(' ')[1] || ''}</span>
+                  <span>
+                    {partnerToy.title.split(' ')[0]}{' '}
+                    {partnerToy.title.split(' ')[1] || ''}
+                  </span>
                 </p>
               </div>
             </div>
@@ -232,12 +253,12 @@ export const ChatPage: React.FC = () => {
             {/* Additional dynamic sent messages */}
             {chatMessages
               .filter(
-                (m) =>
+                m =>
                   !m.is_system_message &&
                   !m.text.includes('парк о 17:30') &&
                   !m.text.includes('синьою сумкою')
               )
-              .map((m) => {
+              .map(m => {
                 const isMe = m.sender_id === currentUser.id;
                 return (
                   <div
@@ -277,7 +298,7 @@ export const ChatPage: React.FC = () => {
             <input
               type="text"
               value={inputMsg}
-              onChange={(e) => setInputMsg(e.target.value)}
+              onChange={e => setInputMsg(e.target.value)}
               placeholder="Написати повідомлення..."
               className="flex-1 px-4 py-2.5 rounded-xl border-2 border-black text-xs font-bold text-black placeholder-slate-400 focus:outline-none bg-white shadow-[2px_2px_0px_#000]"
             />
@@ -306,7 +327,7 @@ export const ChatPage: React.FC = () => {
 
                 {/* Interactive Star Rating (Matching Figma pink stars) */}
                 <div className="flex items-center gap-1.5">
-                  {[1, 2, 3, 4, 5].map((starVal) => (
+                  {[1, 2, 3, 4, 5].map(starVal => (
                     <button
                       key={starVal}
                       type="button"
@@ -332,7 +353,7 @@ export const ChatPage: React.FC = () => {
                   <input
                     type="text"
                     value={reviewComment}
-                    onChange={(e) => setReviewComment(e.target.value)}
+                    onChange={e => setReviewComment(e.target.value)}
                     placeholder="Напишіть кілька слів про стан іграшки та зустріч..."
                     className="w-full px-4 py-3 rounded-xl border-2 border-black bg-white text-xs font-bold text-black placeholder-slate-400 focus:outline-none shadow-[2px_2px_0px_#000]"
                   />
@@ -349,14 +370,22 @@ export const ChatPage: React.FC = () => {
                     onClick={handleReviewSubmit}
                     className="px-6 py-2.5 rounded-xl bg-[#DE3178] hover:bg-[#C92268] text-white text-xs font-black border-2 border-black shadow-[3px_3px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all flex items-center justify-center gap-1.5"
                   >
-                    <span>{isReviewSubmitted ? 'Оцінку збережено ✓' : 'Надіслати оцінку'}</span>
+                    <span>
+                      {isReviewSubmitted
+                        ? 'Оцінку збережено ✓'
+                        : 'Надіслати оцінку'}
+                    </span>
                   </button>
                 </div>
               </div>
 
               {/* Right Mascot Side (Matching Figma Drop Character) */}
               <div className="hidden sm:flex sm:col-span-3 items-center justify-center">
-                <Mascot variant="box" className="w-24 h-28" />
+                <img
+                  src={addToyImage}
+                  alt="Додати іграшку"
+                  className="w-full max-w-32 aspect-square rounded-2xl border-2 border-black object-cover shadow-[2px_2px_0px_#000]"
+                />
               </div>
             </div>
           </div>
