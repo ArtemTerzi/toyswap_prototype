@@ -13,6 +13,7 @@ import {
   TargetAgeGroup,
   ToyCondition,
 } from '../types';
+import carcassonneGame from '../assets/images/carcassonne_game_1790189255537.jpg';
 import {
   INITIAL_USERS,
   INITIAL_TOYS,
@@ -62,13 +63,24 @@ interface AppContextType {
     photoUrl?: string;
   }) => { newToy: Toy; newMatch?: Match };
 
-  updateWishlist: (desiredCategories: ToyCategory[], desiredAgeGroups: TargetAgeGroup[]) => void;
+  updateWishlist: (
+    desiredCategories: ToyCategory[],
+    desiredAgeGroups: TargetAgeGroup[]
+  ) => void;
   acceptMatch: (matchId: string) => void;
   declineMatch: (matchId: string) => void;
   confirmSwapDeal: (chatId: string) => void;
   sendMessage: (chatId: string, text: string) => void;
   submitReview: (
-    dataOrMatchId: string | { match_id: string; rating: number; comment: string; tags?: string[]; reviewed_user_id?: string },
+    dataOrMatchId:
+      | string
+      | {
+          match_id: string;
+          rating: number;
+          comment: string;
+          tags?: string[];
+          reviewed_user_id?: string;
+        },
     rating?: number,
     comment?: string,
     tags?: string[]
@@ -82,7 +94,9 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
-export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
   const [activeScreen, setActiveScreen] = useState<AppScreen>('landing');
   const [openReviewModal, setOpenReviewModal] = useState<boolean>(false);
   const [isMobileFrame, setIsMobileFrame] = useState<boolean>(false);
@@ -99,7 +113,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const currentUser = useMemo(() => {
-    return users.find((u) => u.id === currentUserId) || users[0];
+    return users.find(u => u.id === currentUserId) || users[0];
   }, [users, currentUserId]);
 
   const showToast = (msg: string) => {
@@ -126,16 +140,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     allWishlists: Wishlist[],
     allUsersList: User[]
   ): Match | undefined => {
-    const ownerUser = allUsersList.find((u) => u.id === currentToy.user_id);
+    const ownerUser = allUsersList.find(u => u.id === currentToy.user_id);
     if (!ownerUser) return undefined;
 
     // Search for candidates
     for (const otherToy of existingToys) {
-      if (otherToy.user_id === currentToy.user_id || otherToy.status !== 'active') continue;
-      const otherUser = allUsersList.find((u) => u.id === otherToy.user_id);
-      if (!otherUser || otherUser.city.toLowerCase() !== ownerUser.city.toLowerCase()) continue;
+      if (
+        otherToy.user_id === currentToy.user_id ||
+        otherToy.status !== 'active'
+      )
+        continue;
+      const otherUser = allUsersList.find(u => u.id === otherToy.user_id);
+      if (
+        !otherUser ||
+        otherUser.city.toLowerCase() !== ownerUser.city.toLowerCase()
+      )
+        continue;
 
-      const otherWishlist = allWishlists.find((w) => w.user_id === otherToy.user_id);
+      const otherWishlist = allWishlists.find(
+        w => w.user_id === otherToy.user_id
+      );
       if (!otherWishlist) continue;
 
       // Check condition A: other user wants current toy
@@ -181,22 +205,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       target_age_group: toyData.target_age_group,
       condition: toyData.condition,
       defects_description: toyData.defects_description || '',
-      photos: [
-        toyData.photoUrl ||
-          '/src/assets/images/carcassonne_game_1790189255537.jpg',
-      ],
+      photos: [toyData.photoUrl || carcassonneGame],
       status: 'active',
       created_at: new Date().toISOString(),
     };
 
-    const currentWish =
-      wishlists.find((w) => w.user_id === currentUser.id) || {
-        id: `w-${Date.now()}`,
-        user_id: currentUser.id,
-        desired_categories: ['Constructors', 'Educational'],
-        desired_age_groups: ['1-3', '3-5'],
-        updated_at: new Date().toISOString(),
-      };
+    const currentWish = wishlists.find(w => w.user_id === currentUser.id) || {
+      id: `w-${Date.now()}`,
+      user_id: currentUser.id,
+      desired_categories: ['Constructors', 'Educational'],
+      desired_age_groups: ['1-3', '3-5'],
+      updated_at: new Date().toISOString(),
+    };
 
     const detectedMatch = runMatchingAlgorithm(
       newToy,
@@ -206,10 +226,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       users
     );
 
-    setToys((prev) => [newToy, ...prev]);
+    setToys(prev => [newToy, ...prev]);
 
     if (detectedMatch) {
-      setMatches((prev) => [detectedMatch, ...prev]);
+      setMatches(prev => [detectedMatch, ...prev]);
       triggerMatchCelebration();
       showToast('🎉 Знайдено новий 1-до-1 взаємний збіг у вашому місті!');
       return { newToy, newMatch: detectedMatch };
@@ -219,9 +239,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
-  const updateWishlist = (desiredCategories: ToyCategory[], desiredAgeGroups: TargetAgeGroup[]) => {
-    setWishlists((prev) => {
-      const idx = prev.findIndex((w) => w.user_id === currentUser.id);
+  const updateWishlist = (
+    desiredCategories: ToyCategory[],
+    desiredAgeGroups: TargetAgeGroup[]
+  ) => {
+    setWishlists(prev => {
+      const idx = prev.findIndex(w => w.user_id === currentUser.id);
       const updated: Wishlist = {
         id: idx >= 0 ? prev[idx].id : `wish-${Date.now()}`,
         user_id: currentUser.id,
@@ -240,8 +263,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const acceptMatch = (matchId: string) => {
-    setMatches((prev) =>
-      prev.map((m) => {
+    setMatches(prev =>
+      prev.map(m => {
         if (m.id === matchId) {
           return { ...m, status: 'mutual_accepted' };
         }
@@ -250,9 +273,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
 
     // ensure chat exists
-    let targetChat = chats.find((c) => c.match_id === matchId);
+    let targetChat = chats.find(c => c.match_id === matchId);
     if (!targetChat) {
-      const theMatch = matches.find((m) => m.id === matchId);
+      const theMatch = matches.find(m => m.id === matchId);
       if (theMatch) {
         const newChat: Chat = {
           id: `chat-${Date.now()}`,
@@ -262,7 +285,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           status: 'active',
           created_at: new Date().toISOString(),
         };
-        setChats((c) => [newChat, ...c]);
+        setChats(c => [newChat, ...c]);
         targetChat = newChat;
 
         // add welcome system message
@@ -274,7 +297,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           is_system_message: true,
           created_at: new Date().toISOString(),
         };
-        setMessages((msgs) => [...msgs, welcomeMsg]);
+        setMessages(msgs => [...msgs, welcomeMsg]);
       }
     }
 
@@ -286,15 +309,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const declineMatch = (matchId: string) => {
-    setMatches((prev) =>
-      prev.map((m) => (m.id === matchId ? { ...m, status: 'declined' } : m))
+    setMatches(prev =>
+      prev.map(m => (m.id === matchId ? { ...m, status: 'declined' } : m))
     );
     showToast('Пропозицію обміну пропущено.');
   };
 
   const confirmSwapDeal = (chatId: string) => {
-    setChats((prev) =>
-      prev.map((c) => {
+    setChats(prev =>
+      prev.map(c => {
         if (c.id === chatId) {
           return {
             ...c,
@@ -316,7 +339,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       is_system_message: true,
       created_at: new Date().toISOString(),
     };
-    setMessages((prev) => [...prev, completionMsg]);
+    setMessages(prev => [...prev, completionMsg]);
     triggerMatchCelebration();
     setOpenReviewModal(true);
   };
@@ -330,11 +353,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       text: text.trim(),
       created_at: new Date().toISOString(),
     };
-    setMessages((prev) => [...prev, newMsg]);
+    setMessages(prev => [...prev, newMsg]);
   };
 
   const submitReview = (
-    dataOrMatchId: string | { match_id: string; rating: number; comment: string; tags?: string[]; reviewed_user_id?: string },
+    dataOrMatchId:
+      | string
+      | {
+          match_id: string;
+          rating: number;
+          comment: string;
+          tags?: string[];
+          reviewed_user_id?: string;
+        },
     ratingArg?: number,
     commentArg?: string,
     tagsArg?: string[]
@@ -358,7 +389,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       tags = tagsArg || [];
     }
 
-    const targetChat = chats.find((c) => c.match_id === matchId);
+    const targetChat = chats.find(c => c.match_id === matchId);
     const partnerId =
       customReviewedUserId ||
       (targetChat && targetChat.user_1_id === currentUser.id
@@ -376,11 +407,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       created_at: new Date().toISOString(),
     };
 
-    setReviews((prev) => [newRev, ...prev]);
+    setReviews(prev => [newRev, ...prev]);
 
     // Update recipient user deals_completed & rating
-    setUsers((prev) =>
-      prev.map((u) => {
+    setUsers(prev =>
+      prev.map(u => {
         if (u.id === partnerId) {
           const newDeals = u.deals_completed + 1;
           const newRating = Number(

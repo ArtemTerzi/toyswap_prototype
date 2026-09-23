@@ -1,4 +1,9 @@
 import { User, Toy, Wishlist, Match, Chat, Message, Review } from '../types';
+import avatarAndriy from '../assets/images/avatar_andriy_1790189276997.jpg';
+import avatarOlena from '../assets/images/avatar_olena_1790189266713.jpg';
+import carcassonneGame from '../assets/images/carcassonne_game_1790189255537.jpg';
+import legoDuploZoo from '../assets/images/lego_duplo_zoo_1790189233414.jpg';
+import woodenBusyboard from '../assets/images/wooden_busyboard_1790189245463.jpg';
 
 export const CATEGORY_LABELS: Record<string, string> = {
   Constructors: 'Конструктори & LEGO',
@@ -10,11 +15,21 @@ export const CATEGORY_LABELS: Record<string, string> = {
   'Baby Toys': 'Іграшки для малюків',
 };
 
-export const CONDITION_LABELS: Record<string, { label: string; desc: string }> = {
-  like_new: { label: 'Ідеальний (як нова)', desc: 'Без слідів використання, повний комплект' },
-  good: { label: 'Гарний стан', desc: 'Усі деталі на місці, мінімальні сліди гри' },
-  acceptable: { label: 'Є сліди активної гри', desc: 'Ціла і безпечна, без критичних дефектів' },
-};
+export const CONDITION_LABELS: Record<string, { label: string; desc: string }> =
+  {
+    like_new: {
+      label: 'Ідеальний (як нова)',
+      desc: 'Без слідів використання, повний комплект',
+    },
+    good: {
+      label: 'Гарний стан',
+      desc: 'Усі деталі на місці, мінімальні сліди гри',
+    },
+    acceptable: {
+      label: 'Є сліди активної гри',
+      desc: 'Ціла і безпечна, без критичних дефектів',
+    },
+  };
 
 export const AGE_GROUP_LABELS: Record<string, string> = {
   '0-1': '0-1 рік',
@@ -30,7 +45,7 @@ export const INITIAL_USERS: User[] = [
     email: 'olena.kyiv@gmail.com',
     phone: '+380 67 123 4567',
     full_name: 'Олена Шевченко',
-    avatar_url: '/src/assets/images/avatar_olena_1790189266713.jpg',
+    avatar_url: avatarOlena,
     city: 'Київ',
     district: 'Печерськ / Центр',
     child_age: 3,
@@ -44,7 +59,7 @@ export const INITIAL_USERS: User[] = [
     email: 'andriy.k@gmail.com',
     phone: '+380 50 987 6543',
     full_name: 'Андрій Ковальчук',
-    avatar_url: '/src/assets/images/avatar_andriy_1790189276997.jpg',
+    avatar_url: avatarAndriy,
     city: 'Київ',
     district: 'Поділ',
     child_age: 4,
@@ -58,7 +73,8 @@ export const INITIAL_USERS: User[] = [
     email: 'maria.b@gmail.com',
     phone: '+380 93 456 7890',
     full_name: 'Марія Бондаренко',
-    avatar_url: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80',
+    avatar_url:
+      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80',
     city: 'Київ',
     district: 'Оболонь',
     child_age: 5,
@@ -77,8 +93,9 @@ export const INITIAL_TOYS: Toy[] = [
     category: 'Constructors',
     target_age_group: '1-3',
     condition: 'like_new',
-    defects_description: 'Коробка збережена, всі фігурки звірят (слон, жираф, лев) на місці. Син виріс.',
-    photos: ['/src/assets/images/lego_duplo_zoo_1790189233414.jpg'],
+    defects_description:
+      'Коробка збережена, всі фігурки звірят (слон, жираф, лев) на місці. Син виріс.',
+    photos: [legoDuploZoo],
     status: 'active',
     created_at: '2026-09-20T10:00:00Z',
   },
@@ -89,8 +106,9 @@ export const INITIAL_TOYS: Toy[] = [
     category: 'Educational',
     target_age_group: '3-5',
     condition: 'like_new',
-    defects_description: 'Якісне еко-дерево, безпечні шестерні, замочки та лабіринт. Донька освоїла всі механізми.',
-    photos: ['/src/assets/images/wooden_busyboard_1790189245463.jpg'],
+    defects_description:
+      'Якісне еко-дерево, безпечні шестерні, замочки та лабіринт. Донька освоїла всі механізми.',
+    photos: [woodenBusyboard],
     status: 'active',
     created_at: '2026-09-21T11:00:00Z',
   },
@@ -101,8 +119,9 @@ export const INITIAL_TOYS: Toy[] = [
     category: 'Board Games',
     target_age_group: '3-5',
     condition: 'like_new',
-    defects_description: 'Усі 32 дерев’яні фігурки та тайли замку в ідеальному стані. Грали дбайливо.',
-    photos: ['/src/assets/images/carcassonne_game_1790189255537.jpg'],
+    defects_description:
+      'Усі 32 дерев’яні фігурки та тайли замку в ідеальному стані. Грали дбайливо.',
+    photos: [carcassonneGame],
     status: 'active',
     created_at: '2026-09-22T09:30:00Z',
   },
@@ -220,7 +239,8 @@ export const INITIAL_REVIEWS: Review[] = [
     reviewer_id: 'user-andriy',
     reviewed_user_id: 'user-olena',
     rating: 5,
-    comment: 'Чудовий обмін! LEGO Duplo в ідеальному стані, чистенький, всі деталі на місці. Донька в захваті, грається вже другий день. Олена дуже приємна та пунктуальна!',
+    comment:
+      'Чудовий обмін! LEGO Duplo в ідеальному стані, чистенький, всі деталі на місці. Донька в захваті, грається вже другий день. Олена дуже приємна та пунктуальна!',
     tags: ['Ідеальний стан іграшки', 'Пунктуальність', 'Приємне спілкування'],
     created_at: '2026-09-22T18:30:00Z',
   },

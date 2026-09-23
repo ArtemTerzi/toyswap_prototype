@@ -12,34 +12,43 @@ import {
 } from 'lucide-react';
 import { ToyCategory, TargetAgeGroup, ToyCondition } from '../types';
 import { CATEGORY_LABELS, CONDITION_LABELS } from '../data/mockData';
+import carcassonneGame from '../assets/images/carcassonne_game_1790189255537.jpg';
+import legoDuploZoo from '../assets/images/lego_duplo_zoo_1790189233414.jpg';
+import woodenBusyboard from '../assets/images/wooden_busyboard_1790189245463.jpg';
 
 export const AddToyModal: React.FC = () => {
   const { addToy, setActiveScreen } = useApp();
 
   const [step, setStep] = useState<number>(1);
-  const [title, setTitle] = useState<string>('Дерев’яна залізниця Hape з паровозиком');
+  const [title, setTitle] = useState<string>(
+    'Дерев’яна залізниця Hape з паровозиком'
+  );
   const [category, setCategory] = useState<ToyCategory>('Vehicles & Transport');
   const [targetAge, setTargetAge] = useState<TargetAgeGroup>('3-5');
   const [condition, setCondition] = useState<ToyCondition>('like_new');
-  const [defects, setDefects] = useState<string>('Повний комплект рейок, екологічна деревина, без пошкоджень.');
+  const [defects, setDefects] = useState<string>(
+    'Повний комплект рейок, екологічна деревина, без пошкоджень.'
+  );
   const [isCleanConfirmed, setIsCleanConfirmed] = useState<boolean>(true);
 
   const SAMPLE_PHOTOS = [
     {
-      url: '/src/assets/images/lego_duplo_zoo_1790189233414.jpg',
+      url: legoDuploZoo,
       label: 'Конструктор',
     },
     {
-      url: '/src/assets/images/wooden_busyboard_1790189245463.jpg',
+      url: woodenBusyboard,
       label: 'Монтессорі',
     },
     {
-      url: '/src/assets/images/carcassonne_game_1790189255537.jpg',
+      url: carcassonneGame,
       label: 'Настільна гра',
     },
   ];
 
-  const [selectedPhoto, setSelectedPhoto] = useState<string>(SAMPLE_PHOTOS[0].url);
+  const [selectedPhoto, setSelectedPhoto] = useState<string>(
+    SAMPLE_PHOTOS[0].url
+  );
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -72,12 +81,13 @@ export const AddToyModal: React.FC = () => {
           Віддати іграшку за 0 грн
         </h1>
         <p className="text-xs text-slate-700 font-medium max-w-sm mx-auto">
-          Опублікуйте те, з чого дитина виросла, щоб отримати потрібну іграшку взамін.
+          Опублікуйте те, з чого дитина виросла, щоб отримати потрібну іграшку
+          взамін.
         </p>
 
         {/* Step Progress Bar */}
         <div className="flex items-center justify-center gap-2 pt-2">
-          {[1, 2, 3].map((s) => (
+          {[1, 2, 3].map(s => (
             <div
               key={s}
               className={`h-2.5 rounded-full border-2 border-black transition-all ${
@@ -160,7 +170,7 @@ export const AddToyModal: React.FC = () => {
               <input
                 type="text"
                 value={title}
-                onChange={(e) => setTitle(e.target.value)}
+                onChange={e => setTitle(e.target.value)}
                 placeholder="напр. Конструктор LEGO або Дерев’яний сортер"
                 className="w-full px-4 py-2.5 rounded-xl border-2 border-black text-xs font-bold text-black focus:outline-none bg-white shadow-[2px_2px_0px_#000]"
                 required
@@ -173,7 +183,7 @@ export const AddToyModal: React.FC = () => {
               </label>
               <select
                 value={category}
-                onChange={(e) => setCategory(e.target.value as ToyCategory)}
+                onChange={e => setCategory(e.target.value as ToyCategory)}
                 className="w-full px-4 py-2.5 rounded-xl border-2 border-black text-xs font-bold text-black focus:outline-none bg-white shadow-[2px_2px_0px_#000]"
               >
                 {Object.entries(CATEGORY_LABELS).map(([key, label]) => (
@@ -189,20 +199,22 @@ export const AddToyModal: React.FC = () => {
                 Цільовий вік дитини
               </label>
               <div className="grid grid-cols-5 gap-1.5">
-                {(['0-1', '1-3', '3-5', '6-8', '9-12'] as TargetAgeGroup[]).map((age) => (
-                  <button
-                    key={age}
-                    type="button"
-                    onClick={() => setTargetAge(age)}
-                    className={`py-2 text-xs font-black rounded-xl border-2 border-black transition-all ${
-                      targetAge === age
-                        ? 'bg-[#F6C12C] text-black shadow-[2px_2px_0px_#000]'
-                        : 'bg-white text-black hover:bg-slate-50'
-                    }`}
-                  >
-                    {age} р.
-                  </button>
-                ))}
+                {(['0-1', '1-3', '3-5', '6-8', '9-12'] as TargetAgeGroup[]).map(
+                  age => (
+                    <button
+                      key={age}
+                      type="button"
+                      onClick={() => setTargetAge(age)}
+                      className={`py-2 text-xs font-black rounded-xl border-2 border-black transition-all ${
+                        targetAge === age
+                          ? 'bg-[#F6C12C] text-black shadow-[2px_2px_0px_#000]'
+                          : 'bg-white text-black hover:bg-slate-50'
+                      }`}
+                    >
+                      {age} р.
+                    </button>
+                  )
+                )}
               </div>
             </div>
 
@@ -238,32 +250,38 @@ export const AddToyModal: React.FC = () => {
               <label className="text-xs font-black text-black block">
                 Стан іграшки
               </label>
-              {(Object.keys(CONDITION_LABELS) as ToyCondition[]).map((condKey) => {
-                const info = CONDITION_LABELS[condKey];
-                const isSelected = condition === condKey;
-                return (
-                  <label
-                    key={condKey}
-                    className={`flex items-start gap-3 p-3 rounded-2xl border-2 border-black cursor-pointer transition-all ${
-                      isSelected
-                        ? 'bg-[#FEE2EE] shadow-[3px_3px_0px_#000]'
-                        : 'bg-white hover:bg-slate-50'
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="condition"
-                      checked={isSelected}
-                      onChange={() => setCondition(condKey)}
-                      className="mt-0.5 text-[#DE3178] focus:ring-0"
-                    />
-                    <div>
-                      <div className="text-xs font-black text-black">{info.label}</div>
-                      <div className="text-[11px] font-medium text-slate-600">{info.desc}</div>
-                    </div>
-                  </label>
-                );
-              })}
+              {(Object.keys(CONDITION_LABELS) as ToyCondition[]).map(
+                condKey => {
+                  const info = CONDITION_LABELS[condKey];
+                  const isSelected = condition === condKey;
+                  return (
+                    <label
+                      key={condKey}
+                      className={`flex items-start gap-3 p-3 rounded-2xl border-2 border-black cursor-pointer transition-all ${
+                        isSelected
+                          ? 'bg-[#FEE2EE] shadow-[3px_3px_0px_#000]'
+                          : 'bg-white hover:bg-slate-50'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="condition"
+                        checked={isSelected}
+                        onChange={() => setCondition(condKey)}
+                        className="mt-0.5 text-[#DE3178] focus:ring-0"
+                      />
+                      <div>
+                        <div className="text-xs font-black text-black">
+                          {info.label}
+                        </div>
+                        <div className="text-[11px] font-medium text-slate-600">
+                          {info.desc}
+                        </div>
+                      </div>
+                    </label>
+                  );
+                }
+              )}
             </div>
 
             <div>
@@ -272,7 +290,7 @@ export const AddToyModal: React.FC = () => {
               </label>
               <textarea
                 value={defects}
-                onChange={(e) => setDefects(e.target.value)}
+                onChange={e => setDefects(e.target.value)}
                 rows={2}
                 className="w-full px-4 py-2 rounded-xl border-2 border-black text-xs font-bold text-black focus:outline-none bg-white shadow-[2px_2px_0px_#000]"
                 placeholder="Опишіть особливості..."
@@ -284,12 +302,13 @@ export const AddToyModal: React.FC = () => {
               <input
                 type="checkbox"
                 checked={isCleanConfirmed}
-                onChange={(e) => setIsCleanConfirmed(e.target.checked)}
+                onChange={e => setIsCleanConfirmed(e.target.checked)}
                 className="mt-0.5 rounded text-emerald-800 focus:ring-0"
                 required
               />
               <span className="text-xs text-black font-bold leading-snug">
-                Підтверджую, що іграшка чиста та безпечна: продезінфікована, не має небезпечних елементів.
+                Підтверджую, що іграшка чиста та безпечна: продезінфікована, не
+                має небезпечних елементів.
               </span>
             </label>
 
