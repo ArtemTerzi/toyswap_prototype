@@ -23,6 +23,7 @@ export const ChatPage: React.FC = () => {
     sendMessage,
     submitReview,
     reviews,
+    openUserProfile,
   } = useApp();
 
   const chat = chats.find(c => c.id === activeChatId) || chats[0];
@@ -34,6 +35,11 @@ export const ChatPage: React.FC = () => {
   const toy2 = toys.find(t => t.user_id === chat.user_2_id) || toys[1];
   const myToy = isUser1 ? toy1 : toy2;
   const partnerToy = isUser1 ? toy2 : toy1;
+
+  // Smooth scroll to top when active chat changes
+  React.useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+  }, [activeChatId]);
 
   // Review state
   const existingReview = reviews.find(
@@ -69,7 +75,7 @@ export const ChatPage: React.FC = () => {
       reviewed_user_id: partner.id,
       rating,
       comment: reviewComment,
-      tags: ['Ідеальний стан', 'Пунктуальність', '0 грн обмін'],
+      tags: ['Ідеальний стан', 'Пунктуальність', 'Чесний обмін'],
     });
     setIsReviewSubmitted(true);
   };
@@ -171,12 +177,17 @@ export const ChatPage: React.FC = () => {
         <div className="lg:col-span-8 bg-white rounded-3xl border-2 border-black p-5 sm:p-6 shadow-[6px_6px_0px_#000] space-y-5">
           {/* Top Chat Header */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black/10 pb-4">
-            <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => openUserProfile(partner.id)}
+              className="flex items-center gap-3 text-left group/partner hover:opacity-85 transition-opacity"
+              title={`Переглянути профіль та відгуки: ${partner.full_name}`}
+            >
               <div className="w-10 h-10 rounded-full bg-[#38BDF8] border-2 border-black flex items-center justify-center font-black text-sm text-black shadow-[1px_1px_0px_#000]">
                 {partner.full_name.charAt(0)}
               </div>
               <div>
-                <h2 className="text-base font-black text-black leading-tight">
+                <h2 className="text-base font-black text-black group-hover/partner:text-[#DE3178] transition-colors leading-tight">
                   {partner.full_name}
                 </h2>
                 <p className="text-xs font-bold text-slate-600 flex items-center gap-1.5">
@@ -191,7 +202,7 @@ export const ChatPage: React.FC = () => {
                   </span>
                 </p>
               </div>
-            </div>
+            </button>
 
             {/* Badge matching Figma: ОБМІН ЗАВЕРШЕНО */}
             <div className="px-3.5 py-1 rounded-lg bg-[#DCF3E5] border-2 border-black text-black text-xs font-black shadow-[1px_1px_0px_#000]">

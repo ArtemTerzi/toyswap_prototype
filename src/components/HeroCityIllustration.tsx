@@ -17,7 +17,7 @@ export const HeroCityIllustration: React.FC = () => {
         </div>
         <div className="text-left leading-tight">
           <div className="text-[9px] uppercase tracking-wider text-pink-200">
-            Взаємний Match
+            Взаємний збіг
           </div>
           <div className="text-[11px] font-black">Знайдено обмін поруч!</div>
         </div>

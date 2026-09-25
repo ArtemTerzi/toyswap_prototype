@@ -30,7 +30,7 @@ export const ReviewModal: React.FC = () => {
     'Повний комплект',
     'Пунктуальність',
     'Чиста та безпечна',
-    '0 грн обмін',
+    'Чесний обмін',
   ];
   const [selectedTags, setSelectedTags] = useState<string[]>([
     'Ідеальний стан',

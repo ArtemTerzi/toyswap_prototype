@@ -3,16 +3,27 @@ import { AppProvider, useApp } from './context/AppContext';
 import { TopNav } from './components/TopNav';
 import { BottomNav } from './components/BottomNav';
 import { ReviewModal } from './components/ReviewModal';
+import { PremiumModal } from './components/PremiumModal';
 import { LandingPage } from './pages/LandingPage';
 import { MatchesPage } from './pages/MatchesPage';
 import { ChatPage } from './pages/ChatPage';
 import { AddToyModal } from './pages/AddToyModal';
 import { WishlistPage } from './pages/WishlistPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { MyToysPage } from './pages/MyToysPage';
+import { PartnersPage } from './pages/PartnersPage';
 import { Sparkles } from 'lucide-react';
 
 const MainContent: React.FC = () => {
-  const { activeScreen, toastMessage } = useApp();
+  const { activeScreen, toastMessage, isPremiumModalOpen, setIsPremiumModalOpen, premiumModalTriggerFilter } = useApp();
+
+  // Smooth scroll to top whenever tab or active screen changes
+  React.useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+    if (document.documentElement) {
+      document.documentElement.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+    }
+  }, [activeScreen]);
 
   const renderScreen = () => {
     switch (activeScreen) {
@@ -28,6 +39,10 @@ const MainContent: React.FC = () => {
         return <WishlistPage />;
       case 'profile':
         return <ProfilePage />;
+      case 'my_toys':
+        return <MyToysPage />;
+      case 'partners':
+        return <PartnersPage />;
       default:
         return <LandingPage />;
     }
@@ -56,6 +71,13 @@ const MainContent: React.FC = () => {
 
       {/* 5. Review & Rating Modal */}
       <ReviewModal />
+
+      {/* 6. ToySwap Premium Modal */}
+      <PremiumModal
+        isOpen={isPremiumModalOpen}
+        onClose={() => setIsPremiumModalOpen(false)}
+        triggerFilterName={premiumModalTriggerFilter}
+      />
     </div>
   );
 };

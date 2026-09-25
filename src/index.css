@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: #FBF8F1;
     color: #111827;
@@ -21,15 +25,248 @@
 
 .neo-btn {
   border: 2px solid #000000;
-  transition: all 0.15s ease-in-out;
-}
-
-.neo-btn:hover {
-  transform: translate(-1px, -1px);
   box-shadow: 2px 2px 0px #000000;
+  transition: transform 0.08s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.08s cubic-bezier(0.2, 0, 0, 1);
+  user-select: none;
 }
 
-.neo-btn:active {
-  transform: translate(1px, 1px);
-  box-shadow: 0px 0px 0px #000000;
+.neo-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #000000;
 }
+
+.neo-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #000000 !important;
+}
+
+.neo-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: 1px 1px 0px #94a3b8 !important;
+  border-color: #94a3b8 !important;
+}
+
+/* Tactile Keyboard Key Button Effect: like a mechanical key being pressed */
+.btn-keyboard {
+  border: 2px solid #000000;
+  box-shadow: 0 4px 0 #000000;
+  transition: transform 0.08s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.08s cubic-bezier(0.2, 0, 0, 1), background-color 0.15s ease;
+  user-select: none;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-keyboard:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  box-shadow: 0 5.5px 0 #000000;
+}
+
+.btn-keyboard:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 0px 0 #000000 !important;
+}
+
+.btn-keyboard:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: 0 2px 0 #94a3b8 !important;
+  border-color: #94a3b8 !important;
+}
+
+/* Tactile Key Neobrutal (3px 3px diagonal press) */
+.btn-key-neo {
+  border: 2px solid #000000;
+  box-shadow: 3px 3px 0 #000000;
+  transition: transform 0.08s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.08s cubic-bezier(0.2, 0, 0, 1), background-color 0.15s ease;
+  user-select: none;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-key-neo:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #000000;
+}
+
+.btn-key-neo:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 #000000 !important;
+}
+
+.btn-key-neo:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: 1px 1px 0 #94a3b8 !important;
+  border-color: #94a3b8 !important;
+}
+
+/* Hero Key with gentle idle bounce and keyboard click depression */
+.btn-hero-key {
+  border: 2px solid #000000;
+  box-shadow: 0 4px 0 #000000;
+  animation: btn-hero-bounce 2.6s ease-in-out infinite;
+  transition: transform 0.08s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.08s cubic-bezier(0.2, 0, 0, 1), background-color 0.15s ease;
+  user-select: none;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-hero-key:hover:not(:disabled) {
+  animation-play-state: paused;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #000000;
+}
+
+.btn-hero-key:active:not(:disabled) {
+  animation: none;
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #000000 !important;
+}
+
+.btn-hero-key:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  animation: none;
+  transform: none !important;
+  box-shadow: 0 2px 0 #94a3b8 !important;
+  border-color: #94a3b8 !important;
+}
+
+/* Custom styled neo-scrollbar for modals */
+.custom-scrollbar {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #DE3178 transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 12px 0;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #E2D9C8;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+
+.custom-scrollbar:hover::-webkit-scrollbar-thumb {
+  background: #F6C12C;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #DE3178;
+}
+
+/* Animations for delightful micro-interactions */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes bounce-subtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes toy-wiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-2deg);
+  }
+  75% {
+    transform: rotate(2deg);
+  }
+}
+
+.animate-float {
+  animation: float 3.5s ease-in-out infinite;
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 2s ease-in-out infinite;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2.5s ease-in-out infinite;
+}
+
+.hover-wiggle:hover {
+  animation: toy-wiggle 0.4s ease-in-out;
+}
+
+.toy-card-interactive {
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.toy-card-interactive:hover {
+  transform: translateY(-4px);
+  box-shadow: 6px 6px 0px #000000;
+}
+
+@keyframes btn-hero-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3.5px);
+  }
+}
+
+.btn-hero-animated {
+  animation: btn-hero-bounce 2.2s ease-in-out infinite;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.15s ease;
+}
+
+.btn-hero-animated:hover {
+  animation-play-state: paused;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 5px 5px 0px #000000 !important;
+}
+
+.btn-hero-animated:active {
+  animation: none;
+  transform: translate(2px, 2px) scale(0.99);
+  box-shadow: 1px 1px 0px #000000 !important;
+}
+
+
